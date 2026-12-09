@@ -422,14 +422,39 @@ h3 { margin: 0; }
   .section, .page-contenu { padding-left: 34px; padding-right: 34px; }
   .pied:has(.fleurs-pied) { padding-bottom: 150px; }
 }
-html.etapes-mobile .page-etape > .pied:has(.fleurs-pied) { padding-bottom: 130px; }
-/* Dans une section qui défile, le bouquet du bas suit la fin du contenu (et non le bas de l'écran) */
-html.etapes-mobile .page-etape > .fleurs-coin-bas {
-  position: relative; flex: none; order: 99; align-self: flex-end; right: auto; bottom: auto;
-  margin: -70px -34px -52px auto;
+/* Pages intérieures sur mobile : les fleurs restent fixes à l'écran pendant le défilement */
+@media (max-width: 899px) {
+  .page > .fleurs-cote { position: fixed; top: 80px; height: calc(100vh - 160px); height: calc(100dvh - 160px); z-index: 0; }
+  .page > .fleurs-coin { position: fixed; z-index: 0; }
 }
-html.etapes-mobile .page-etape:has(> .fleurs-coin-bas) { justify-content: safe center; }
-html.etapes-mobile .page-etape > .pied .fleurs-pied { bottom: -52px; right: -34px; }
+/* (les décalages sticky se comptent depuis le bord intérieur, marges de la section déduites)
+   Mobile, sections en écrans : les fleurs restent fixes pendant qu'on fait défiler
+   le contenu de la section (sticky dans l'écran qui défile) */
+html.etapes-mobile .page-etape > .fleurs-cote,
+html.etapes-mobile .page-etape > .fleurs-coin {
+  position: sticky; flex: none; left: auto; right: auto; bottom: auto; z-index: 0;
+}
+html.etapes-mobile .page-etape > .fleurs-cote {
+  order: -3; top: -8px; width: auto;
+  height: calc(100vh - 160px); height: calc(100dvh - 160px);
+  margin-bottom: calc(-100vh + 160px); margin-bottom: calc(-100dvh + 160px);
+}
+html.etapes-mobile .page-etape > .fleurs-cote-gauche { align-self: flex-start; margin-left: -34px; transform: translateX(calc(-100% + 46px)); }
+html.etapes-mobile .page-etape > .fleurs-cote-droite { align-self: flex-end; margin-right: -34px; transform: translateX(calc(100% - 46px)) scaleX(-1); }
+html.etapes-mobile .page-etape > .fleurs-coin { width: auto; height: 118px; }
+html.etapes-mobile .page-etape > .fleurs-coin-haut {
+  order: -2; top: -19px; align-self: flex-start; margin: -19px 0 -99px -34px;
+}
+html.etapes-mobile .lieu.page-etape > .fleurs-coin-haut { top: -3px; margin-top: -3px; margin-bottom: -115px; }
+html.etapes-mobile .page-etape > .fleurs-coin-bas {
+  order: -1; top: calc(100% - 118px); align-self: flex-end; margin: 0 -34px -118px 0;
+}
+/* La marge du bas devient un élément du flux, pour que le bouquet du bas
+   descende jusqu'au bord à la fin du défilement */
+html.etapes-mobile .page-etape.page-etape:has(> .fleurs-coin, > .fleurs-cote) { padding-bottom: 0; justify-content: flex-start; }
+html.etapes-mobile .page-etape:has(> .fleurs-coin, > .fleurs-cote)::before { content: ""; flex: 1 0 0px; }
+html.etapes-mobile .page-etape:has(> .fleurs-coin, > .fleurs-cote)::after { content: ""; flex: 1 0 52px; order: 99; }
+html.etapes-mobile .page-etape > .pied { padding-bottom: 20px; }
 .infos .voile-jaune { left: -12%; top: 0; width: min(640px, 90vw); height: 80%; }
 .infos .voile-peche { right: -12%; bottom: 0; width: min(640px, 90vw); height: 80%; }
 .grille-3 { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 40px; }
@@ -719,6 +744,7 @@ td.par { font-family: var(--serif); font-style: italic; font-size: 18px; }
       justify-content: center;
     }
     .etapes-actives .contact { min-height: calc(100svh - 150px); }
+    .etapes-actives .pied { height: 150px; padding-top: 36px; padding-bottom: 0; }
     .etapes-actives .etape-ecran { padding-top: clamp(32px, 7svh, 96px); padding-bottom: clamp(32px, 7svh, 96px); }
     .etapes-actives .lieu { padding-top: 32px; padding-bottom: 24px; }
     .etapes-actives .ouverture { height: 100vh; height: 100svh; }
@@ -856,22 +882,6 @@ td.par { font-family: var(--serif); font-style: italic; font-size: 18px; }
   /* Guirlande */
   .anime .reveal-guirlande { transform: scale(0.7) rotate(-8deg); }
   .anime .reveal-guirlande.visible { transform: none; }
-
-  /* Filets qui se dessinent */
-  .anime .infos { border-color: transparent; }
-  .anime .infos::before, .anime .infos::after {
-    content: '';
-    position: absolute;
-    left: 0;
-    width: 100%;
-    height: 1px;
-    background: var(--filet);
-    transform: scaleX(0);
-    transition: transform 1.6s cubic-bezier(.45,.05,.3,1);
-  }
-  .anime .infos::before { top: 0; }
-  .anime .infos::after { bottom: 0; }
-  .anime .infos.trace::before, .anime .infos.trace::after { transform: none; }
 
   /* Boutons : léger soulèvement */
   .bouton { transition: background-color 0.2s, transform 0.25s, box-shadow 0.25s; }

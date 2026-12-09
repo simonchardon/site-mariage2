@@ -243,6 +243,7 @@
       // Une section plus haute que l'écran défile nativement à l'intérieur et s'arrête à son bord.
       var racine = document.documentElement;
       var pied = document.querySelector('.pied');
+      var fleursPied = document.querySelector('.fleurs-pied');
       var principal = document.querySelector('main');
       var derniere = etapes[etapes.length - 1];
       var modeMobile = false;
@@ -278,8 +279,8 @@
           if (!m) { e.style.removeProperty('--decalage'); e.removeAttribute('inert'); }
         });
         courante = 0;
-        if (m) { if (pied) derniere.appendChild(pied); poser(); }
-        else if (pied && principal) principal.after(pied);
+        if (m) { if (pied) { derniere.appendChild(pied); if (fleursPied) derniere.appendChild(fleursPied); } poser(); }
+        else if (pied && principal) { principal.after(pied); if (fleursPied) pied.prepend(fleursPied); }
         window.scrollTo({ top: 0, behavior: 'instant' });
         requestAnimationFrame(function () {
           requestAnimationFrame(function () { racine.classList.remove('sans-transition'); });
