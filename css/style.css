@@ -262,7 +262,7 @@ h3 { margin: 0; }
   line-height: 1;
 }
 .titre-mot { display: block; margin: -0.42em 0 -0.38em; fill: currentColor; overflow: visible; }
-.titre-esperluette { color: var(--olive); }
+.titre-esperluette { color: var(--olive); position: relative; left: 0.12em; top: -0.2em; }
 /* La plume : un trait épais qui suit le contour de chaque lettre, dans un masque.
    L'encre apparaît donc directement pleine, dans le sens du tracé. */
 .plume { fill: #fff; stroke: #fff; stroke-width: 150; stroke-linecap: round; stroke-linejoin: round; }
@@ -977,7 +977,7 @@ td.par { font-family: var(--serif); font-style: italic; font-size: 18px; }
   letter-spacing: 0;
   line-height: 1;
 }
-.logo span { font-style: normal; color: var(--olive); }
+.logo span { font-style: normal; color: var(--olive); position: relative; top: -0.16em; }
 
 @media (max-width: 899px) {
   /* Safari iOS peut peindre les zones défilantes par-dessus un en-tête collant :
